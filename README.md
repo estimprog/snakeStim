@@ -112,7 +112,7 @@ Todo es estático; no hay build. Si cambias archivos en caché, sube la versión
 - **Idiomas:** diccionario en `js/i18n.js`.
 - **Anuncios:** `ADS_CONFIG` en `js/app.js`. Rellena `client`, `topSlot` y `bottomSlot`, descomenta el script de AdSense en `index.html` y aparecerá el consentimiento. Sin configurar, los anuncios permanecen ocultos y no ocupan espacio.
 - **Abacus:** `ABACUS_URL` en `js/app.js`. Por defecto usa el endpoint documentado `https://abacus.jasoncameron.dev/hit/estimprog-del.github.io/snakestim` (namespace antiguo, se conserva para no perder el histórico). Cámbialo por tu namespace/key si quieres.
-- **URL pública / SEO:** `canonical`, Open Graph y JSON-LD en `index.html`; `robots.txt` y `sitemap.xml` asumen `https://estimprog.github.io/snakestim/`. Ajusta si despliegas en otra ruta.
+- **URL pública / SEO:** `canonical`, Open Graph y JSON-LD en `index.html`; `robots.txt` y `sitemap.xml` asumen `https://estimprog.github.io/snakeStim/`. Ajusta si despliegas en otra ruta.
 - **Dificultad y mapas:** constantes al inicio de `js/game.js` (`BASE_STEP`, `MAZES`, `LEVEL_SCORES`, duraciones).
 
 ### Privacidad
@@ -234,7 +234,7 @@ Everything is static; there is no build. If you change cached files, bump `CACHE
 - **Languages:** dictionary in `js/i18n.js`.
 - **Ads:** `ADS_CONFIG` in `js/app.js`. Fill `client`, `topSlot` and `bottomSlot`, uncomment the AdSense script in `index.html`, and the consent banner will appear. When unconfigured, ads stay hidden and take zero space.
 - **Abacus:** `ABACUS_URL` in `js/app.js`. Defaults to the documented endpoint `https://abacus.jasoncameron.dev/hit/estimprog-del.github.io/snakestim` (legacy namespace kept to preserve the visit history). Change it to your own namespace/key if you like.
-- **Public URL / SEO:** `canonical`, Open Graph and JSON-LD in `index.html`; `robots.txt` and `sitemap.xml` assume `https://estimprog.github.io/snakestim/`. Adjust if deployed elsewhere.
+- **Public URL / SEO:** `canonical`, Open Graph and JSON-LD in `index.html`; `robots.txt` and `sitemap.xml` assume `https://estimprog.github.io/snakeStim/`. Adjust if deployed elsewhere.
 - **Difficulty and maps:** constants at the top of `js/game.js` (`BASE_STEP`, `MAZES`, `LEVEL_SCORES`, durations).
 
 ### Privacy

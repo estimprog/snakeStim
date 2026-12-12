@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estimprog.github.io/snakestim/sitemap.xml
+Sitemap: https://estimprog.github.io/snakeStim/sitemap.xml
