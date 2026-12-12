@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="SnakeStim: el clásico Snake modernizado. Modos clásico, campaña y reto diario, power-ups, escudo, combos, logros, temas día/noche, español e inglés y audio retro. Por estimprog.">
+  <meta name="author" content="estimprog">
+  <meta name="theme-color" content="#dfe8c4">
+  <link rel="canonical" href="https://estimprog.github.io/snakestim/">
+  <meta property="og:title" content="SnakeStim">
+  <meta property="og:description" content="La serpiente clásica, recargada. Modos clásico, campaña y reto diario con power-ups, escudo y laberintos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estimprog.github.io/snakestim/">
+  <meta property="og:image" content="https://estimprog.github.io/snakestim/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SnakeStim">
+  <meta name="twitter:description" content="La serpiente clásica, recargada. Juega online gratis.">
+  <meta name="twitter:image" content="https://estimprog.github.io/snakestim/assets/og-image.png">
+  <title>SnakeStim · La serpiente clásica, recargada</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%239bbc0f'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E%F0%9F%90%8D%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('snakestim.theme') || 'auto';
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = pref === 'auto' ? (dark ? 'night' : 'day') : pref;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'day';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "SnakeStim",
+      "url": "https://estimprog.github.io/snakestim/",
+      "author": { "@type": "Person", "name": "estimprog", "url": "https://estimprog.github.io/web-personal" },
+      "genre": "Arcade",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+  </script>
+  <!--
+    Google AdSense (placeholder listo para producción).
+    Descomenta, sustituye ca-pub-XXXXXXXXXXXXXXXX y data-ad-slot por tus valores reales
+    y configura ADS_CONFIG en js/app.js. Los contenedores .ad-slot permanecen ocultos
+    hasta que AdSense rellene el anuncio (data-ad-status="filled" o iframe con altura).
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <div class="app" id="app" data-state="menu">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="16" width="4" height="4" fill="currentColor"></rect>
+          <rect x="6" y="16" width="4" height="4" fill="currentColor"></rect>
+          <rect x="10" y="12" width="4" height="4" fill="currentColor"></rect>
+          <rect x="10" y="8" width="4" height="4" fill="currentColor"></rect>
+          <rect x="10" y="4" width="8" height="8" fill="currentColor"></rect>
+          <rect x="15" y="6" width="2" height="2" fill="var(--page-bg)"></rect>
+        </svg>
+        <div class="brand-text">
+          <h1>SnakeStim</h1>
+          <p data-i18n="tagline">La serpiente clásica, recargada</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="langLabel">
+          <button type="button" id="langEs" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" id="langEn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Tema" title="Tema">
+          <span class="icon" aria-hidden="true">◐</span>
+        </button>
+        <button type="button" class="icon-btn" id="soundToggle" aria-label="Sonido" title="Sonido">
+          <span class="icon" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="icon-btn" id="pauseBtn" aria-label="Pausa" title="Pausa" disabled>
+          <span class="icon" aria-hidden="true">❚❚</span>
+        </button>
+        <button type="button" class="icon-btn" id="optionsBtn" aria-label="Opciones" data-i18n-aria="options">
+          <span class="icon" aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="ad-slot ad-top" id="adTop" aria-hidden="true">
+      <span class="ad-label" data-i18n="adLabel">Publicidad</span>
+      <!--
+        AdSense · banner superior
+        <ins class="adsbygoogle" style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0000000000"
+             data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="layout">
+      <section class="game-shell" aria-label="SnakeStim">
+        <div class="hud">
+          <div class="hud-item">
+            <span class="hud-label" data-i18n="score">Puntos</span>
+            <strong id="hudScore">0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i18n="best">Récord</span>
+            <strong id="hudBest">0</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i18n="level">Nivel</span>
+            <strong id="hudLevel">1</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label" data-i18n="time">Tiempo</span>
+            <strong id="hudTime">00:00</strong>
+          </div>
+        </div>
+
+        <div class="effects" id="effects" aria-live="polite" hidden></div>
+
+        <div class="board-area">
+          <div class="board-wrap" id="boardWrap">
+            <canvas id="game" width="420" height="420" aria-label="Tablero de SnakeStim" role="img">Tu navegador no soporta Canvas.</canvas>
+            <div class="scanlines" aria-hidden="true"></div>
+
+            <div class="overlay" id="overlay">
+              <section class="screen" id="screenStart">
+                <div class="screen-card">
+                  <p class="screen-kicker">SNAKESTIM</p>
+                  <h2 class="screen-title" data-i18n="readyTitle">¿Listo para reptar?</h2>
+
+                  <div class="resume-wrap" id="resumeWrap" hidden>
+                    <button type="button" class="btn btn-primary" id="btnResumeRun" data-i18n="resumeRun">Continuar partida</button>
+                    <button type="button" class="btn btn-ghost btn-mini" id="btnDiscardRun" data-i18n="discardRun">Descartar</button>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label" data-i18n="mode">Modo</span>
+                    <div class="mode-options" role="group" aria-label="Modo" data-i18n-aria="mode">
+                      <button type="button" class="mode-option is-active" data-mode="classic" aria-pressed="true">
+                        <span class="mode-name" data-i18n="modeClassic">Clásico</span>
+                        <small data-i18n="modeClassicDesc">Sin paredes: cruza los bordes</small>
+                      </button>
+                      <button type="button" class="mode-option" data-mode="campaign" aria-pressed="false">
+                        <span class="mode-name" data-i18n="modeCampaign">Campaña</span>
+                        <small data-i18n="modeCampaignDesc">Laberintos y fases</small>
+                      </button>
+                      <button type="button" class="mode-option" data-mode="daily" aria-pressed="false">
+                        <span class="mode-name" data-i18n="modeDaily">Diario</span>
+                        <small data-i18n="modeDailyDesc">Misma partida para todos</small>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field" id="speedField">
+                    <span class="field-label">
+                      <span data-i18n="speed">Velocidad inicial</span>
+                      <b id="speedValue">5</b>
+                    </span>
+                    <div class="speed-options" id="speedOptions" role="group" aria-label="Velocidad inicial" data-i18n-aria="speed">
+                      <button type="button" data-speed="1" aria-label="1">1</button>
+                      <button type="button" data-speed="2" aria-label="2">2</button>
+                      <button type="button" data-speed="3" aria-label="3">3</button>
+                      <button type="button" data-speed="4" aria-label="4">4</button>
+                      <button type="button" data-speed="5" aria-label="5" class="is-active">5</button>
+                      <button type="button" data-speed="6" aria-label="6">6</button>
+                      <button type="button" data-speed="7" aria-label="7">7</button>
+                      <button type="button" data-speed="8" aria-label="8">8</button>
+                      <button type="button" data-speed="9" aria-label="9">9</button>
+                    </div>
+                    <p class="field-note" id="dailySpeedNote" data-i18n="dailySpeedNote" hidden>El reto diario usa velocidad 6 y el laberinto del día.</p>
+                  </div>
+
+                  <button type="button" class="btn btn-primary" id="btnStart" data-i18n="start">Jugar</button>
+                  <button type="button" class="link-btn" id="btnTutorial" data-i18n="tutorialLink">¿Cómo jugar?</button>
+                  <p class="screen-hint" data-i18n="startHint">Flechas / WASD / D-Pad / Swipe · ESPACIO para pausar</p>
+                </div>
+              </section>
+
+              <section class="screen" id="screenTutorial" hidden>
+                <div class="screen-card">
+                  <p class="screen-kicker">?</p>
+                  <h2 class="screen-title" data-i18n="tutorialTitle">Cómo jugar</h2>
+                  <ul class="tutorial-list">
+                    <li>
+                      <span class="tutorial-icon" aria-hidden="true">▲</span>
+                      <div><strong data-i18n="tutorialMoveTitle">Muévete</strong><small data-i18n="tutorialMoveDesc">Flechas, WASD, D-Pad o swipe sobre el tablero.</small></div>
+                    </li>
+                    <li>
+                      <span class="tutorial-icon" aria-hidden="true">●</span>
+                      <div><strong data-i18n="tutorialFoodTitle">Come y crece</strong><small data-i18n="tutorialFoodDesc">Cada comida suma puntos y alarga la serpiente.</small></div>
+                    </li>
+                    <li>
+                      <span class="tutorial-icon" aria-hidden="true">◈</span>
+                      <div><strong data-i18n="tutorialShieldTitle">Una vida y un escudo</strong><small data-i18n="tutorialShieldDesc">Un choque termina la partida, salvo que lleves escudo.</small></div>
+                    </li>
+                    <li>
+                      <span class="tutorial-icon" aria-hidden="true">★</span>
+                      <div><strong data-i18n="tutorialItemsTitle">Busca extras</strong><small data-i18n="tutorialItemsDesc">Bonus, escudos, cámara lenta, x2, fantasma, imán, congelar y más.</small></div>
+                    </li>
+                  </ul>
+                  <div class="stack">
+                    <button type="button" class="btn btn-primary" id="btnTutorialStart" data-i18n="tutorialStart">¡Entendido, jugar!</button>
+                    <button type="button" class="btn btn-ghost" id="btnTutorialBack" data-i18n="tutorialBack">Volver</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="screen" id="screenPause" hidden>
+                <div class="screen-card screen-card-small">
+                  <p class="screen-kicker">❚❚</p>
+                  <h2 class="screen-title" data-i18n="paused">En pausa</h2>
+                  <div class="stack">
+                    <button type="button" class="btn btn-primary" id="btnResume" data-i18n="resume">Continuar</button>
+                    <button type="button" class="btn" id="btnPauseRestart" data-i18n="restart">Reiniciar</button>
+                    <button type="button" class="btn btn-ghost" id="btnPauseMenu" data-i18n="menu">Menú</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="screen" id="screenOver" hidden>
+                <div class="screen-card">
+                  <p class="screen-kicker" data-i18n="gameOverKicker">GAME OVER</p>
+                  <h2 class="screen-title" data-i18n="gameOver">Fin del juego</h2>
+                  <div class="result-grid">
+                    <div><span data-i18n="score">Puntos</span><strong id="finalScore">0</strong></div>
+                    <div><span data-i18n="level">Nivel</span><strong id="finalLevel">1</strong></div>
+                    <div><span data-i18n="time">Tiempo</span><strong id="finalTime">00:00</strong></div>
+                    <div><span data-i18n="best">Récord</span><strong id="finalBest">0</strong></div>
+                  </div>
+                  <p class="new-record" id="newRecord" data-i18n="newRecord" hidden>¡Nuevo récord!</p>
+                  <div class="stack">
+                    <button type="button" class="btn btn-primary" id="btnAgain" data-i18n="playAgain">Jugar otra vez</button>
+                    <button type="button" class="btn btn-ghost" id="btnBackMenu" data-i18n="backToMenu">Volver al menú</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" id="touchControls">
+          <div class="dpad" role="group" aria-label="Controles táctiles">
+            <button type="button" class="dpad-btn up" data-dir="up" aria-label="Arriba" data-i18n-aria="up">▲</button>
+            <button type="button" class="dpad-btn left" data-dir="left" aria-label="Izquierda" data-i18n-aria="left">◀</button>
+            <button type="button" class="dpad-btn center" id="touchPause" aria-label="Pausa" data-i18n-aria="pause">❚❚</button>
+            <button type="button" class="dpad-btn right" data-dir="right" aria-label="Derecha" data-i18n-aria="right">▶</button>
+            <button type="button" class="dpad-btn down" data-dir="down" aria-label="Abajo" data-i18n-aria="down">▼</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel-card">
+          <h2 data-i18n="howTo">Cómo jugar</h2>
+          <p data-i18n="howMove">Muévete con las flechas, WASD, el D-Pad o deslizando el dedo.</p>
+          <p data-i18n="howPause">Pausa con ESPACIO o P.</p>
+          <p data-i18n="howOneLife">Tienes una vida: un choque termina la partida. El escudo absorbe un golpe y te da 2 s de invulnerabilidad.</p>
+        </section>
+
+        <section class="panel-card">
+          <h2 data-i18n="items">Objetos</h2>
+          <ul class="legend">
+            <li><span class="legend-icon legend-food" aria-hidden="true">●</span><div><strong data-i18n="food">Comida</strong><small data-i18n="foodDesc">+10 puntos y crece</small></div></li>
+            <li><span class="legend-icon legend-bonus" aria-hidden="true">★</span><div><strong data-i18n="bonus">Bonus</strong><small data-i18n="bonusDesc">+50 según tu rapidez</small></div></li>
+            <li><span class="legend-icon legend-shield" aria-hidden="true">◈</span><div><strong data-i18n="puShield">Escudo</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon legend-slow" aria-hidden="true">◔</span><div><strong data-i18n="puSlow">Cámara lenta</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon legend-x2" aria-hidden="true">⚡</span><div><strong data-i18n="puX2">Multiplicador x2</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon" aria-hidden="true">◌</span><div><strong data-i18n="puGhost">Fantasma</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon" aria-hidden="true">∩</span><div><strong data-i18n="puMagnet">Imán</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon" aria-hidden="true">↔</span><div><strong data-i18n="puShrink">Encoger</strong><small data-i18n="powerups">Power-ups</small></div></li>
+            <li><span class="legend-icon" aria-hidden="true">❄</span><div><strong data-i18n="puFreeze">Congelar</strong><small data-i18n="powerups">Power-ups</small></div></li>
+          </ul>
+        </section>
+
+        <section class="panel-card panel-about">
+          <h2 data-i18n="about">Acerca de</h2>
+          <p><span data-i18n="developer">Desarrollador</span>: <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">estimprog</a></p>
+          <p><a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a></p>
+          <p class="tiny" data-i18n="builtWith">HTML5 · CSS3 · Canvas · Web Audio. Sin frameworks.</p>
+        </section>
+      </aside>
+    </main>
+
+    <div class="ad-slot ad-bottom" id="adBottom" aria-hidden="true">
+      <span class="ad-label" data-i18n="adLabel">Publicidad</span>
+      <!--
+        AdSense · banner inferior
+        <ins class="adsbygoogle" style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0000000000"
+             data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <div class="consent-banner" id="consentBanner" hidden>
+      <p data-i18n="consentText">Usamos almacenamiento local para tu progreso y un contador anónimo de visitas. Si se muestran anuncios, pueden usar cookies. ¿Aceptas?</p>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-mini btn-primary" data-consent="accept" data-i18n="consentAccept">Aceptar</button>
+        <button type="button" class="btn btn-mini" data-consent="reject" data-i18n="consentReject">Rechazar</button>
+        <a class="text-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="consentMore">Más información</a>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="visits" id="visits" title="Abacus">
+        <span class="visits-eye" aria-hidden="true">◉</span>
+        <strong id="visitCount">–</strong>
+        <span data-i18n="visits">visitas</span>
+      </div>
+      <div class="footer-credit">
+        <span data-i18n="madeBy">Hecho por</span>
+        <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">estimprog</a>
+        <a class="mail-link" href="mailto:estimprog@gmail.com" aria-label="estimprog@gmail.com" title="estimprog@gmail.com">✉</a>
+        <a class="footer-privacy" href="privacy.html" data-i18n="privacyPolicy">Privacidad</a>
+        <span class="copyright">© <span id="year">2026</span> SnakeStim</span>
+      </div>
+    </footer>
+  </div>
+
+  <dialog class="meta-dialog" id="metaDialog" aria-labelledby="metaTitle">
+    <div class="meta-head">
+      <h2 class="sr-only" id="metaTitle" data-i18n="options">Opciones</h2>
+      <div class="meta-tabs" role="tablist" aria-label="Opciones">
+        <button type="button" class="meta-tab is-active" data-tab="options" role="tab" aria-selected="true" data-i18n="tabOptions">Opciones</button>
+        <button type="button" class="meta-tab" data-tab="achievements" role="tab" aria-selected="false" data-i18n="tabAchievements">Logros</button>
+        <button type="button" class="meta-tab" data-tab="records" role="tab" aria-selected="false" data-i18n="tabRecords">Récords</button>
+        <button type="button" class="meta-tab" data-tab="about" role="tab" aria-selected="false" data-i18n="tabAbout">Acerca de</button>
+      </div>
+      <button type="button" class="icon-btn meta-close" id="metaClose" aria-label="Cerrar" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="meta-body">
+      <section class="meta-panel" data-panel="options">
+        <div class="opt-group">
+          <h3 data-i18n="groupAudio">Audio</h3>
+          <label class="toggle"><input type="checkbox" id="optSfx"><span class="toggle-track" aria-hidden="true"></span><span class="toggle-label" data-i18n="sfx">Efectos de sonido</span></label>
+          <label class="toggle"><input type="checkbox" id="optMusic"><span class="toggle-track" aria-hidden="true"></span><span class="toggle-label" data-i18n="music">Música</span></label>
+        </div>
+
+        <div class="opt-group">
+          <h3 data-i18n="groupFeedback">Respuesta y accesibilidad</h3>
+          <label class="toggle"><input type="checkbox" id="optVibration"><span class="toggle-track" aria-hidden="true"></span><span class="toggle-label" data-i18n="vibration">Vibración</span></label>
+          <label class="toggle"><input type="checkbox" id="optMotion"><span class="toggle-track" aria-hidden="true"></span><span class="toggle-label" data-i18n="reduceMotion">Reducir movimiento</span></label>
+          <label class="toggle"><input type="checkbox" id="optColorblind"><span class="toggle-track" aria-hidden="true"></span><span class="toggle-label" data-i18n="colorblind">Modo daltónico</span></label>
+        </div>
+
+        <div class="opt-group">
+          <h3 data-i18n="groupAppearance">Apariencia</h3>
+          <div class="opt-row">
+            <span class="opt-label" data-i18n="theme">Tema</span>
+            <div class="segmented" id="themeOptions">
+              <button type="button" data-theme-option="day" data-i18n="themeDay">Día</button>
+              <button type="button" data-theme-option="night" data-i18n="themeNight">Noche</button>
+              <button type="button" data-theme-option="auto" data-i18n="themeAuto">Automático</button>
+            </div>
+          </div>
+          <div class="opt-row">
+            <span class="opt-label" data-i18n="langLabel">Idioma</span>
+            <div class="segmented" id="langOptions">
+              <button type="button" data-lang-option="es">ES</button>
+              <button type="button" data-lang-option="en">EN</button>
+            </div>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label" for="optSkin" data-i18n="skin">Aspecto de la serpiente</label>
+            <select class="select" id="optSkin"></select>
+          </div>
+        </div>
+
+        <div class="opt-group">
+          <h3 data-i18n="groupControls">Controles</h3>
+          <div class="keymap" id="keymap"></div>
+          <p class="key-capture-hint" id="keyCaptureHint" data-i18n="keyPress" hidden>Pulsa una tecla…</p>
+          <button type="button" class="btn btn-ghost btn-mini" id="btnResetKeys" data-i18n="keyReset">Restablecer controles</button>
+          <p class="opt-note"><span data-i18n="gamepad">Mando</span>: <strong id="gamepadStatus" data-i18n="gamepadDisconnected">No detectado</strong></p>
+        </div>
+
+        <div class="opt-group">
+          <h3 data-i18n="groupPrivacy">Privacidad y anuncios</h3>
+          <p class="opt-note"><span data-i18n="consentLabel">Consentimiento de anuncios</span>: <strong id="consentStatus" data-i18n="consentPending">Pendiente</strong></p>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-mini" data-consent="accept" data-i18n="consentAccept">Aceptar</button>
+            <button type="button" class="btn btn-mini" data-consent="reject" data-i18n="consentReject">Rechazar</button>
+          </div>
+          <p class="opt-note" id="adsStatus" data-i18n="adsNotConfigured">Anuncios no configurados</p>
+          <a class="text-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyPolicy">Política de privacidad</a>
+        </div>
+
+        <div class="opt-group">
+          <h3 data-i18n="groupData">Datos</h3>
+          <div class="inline-actions">
+            <button type="button" class="btn btn-mini" id="btnClearSave" data-i18n="clearSaved">Borrar partida guardada</button>
+            <button type="button" class="btn btn-mini btn-danger" id="btnResetProgress" data-i18n="resetProgress">Borrar progreso</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="meta-panel" data-panel="achievements" hidden>
+        <ul class="achievement-list" id="achievementList"></ul>
+      </section>
+
+      <section class="meta-panel" data-panel="records" hidden>
+        <p class="opt-note" data-i18n="recordsHint">Top 5 por modo y velocidad.</p>
+        <div class="records-filters">
+          <label>
+            <span data-i18n="recordsMode">Modo</span>
+            <select class="select" id="recordsMode">
+              <option value="classic" data-i18n="modeClassic">Clásico</option>
+              <option value="campaign" data-i18n="modeCampaign">Campaña</option>
+              <option value="daily" data-i18n="modeDaily">Diario</option>
+            </select>
+          </label>
+          <label id="recordsSpeedWrap">
+            <span data-i18n="recordsSpeed">Velocidad</span>
+            <select class="select" id="recordsSpeed">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option>
+            </select>
+          </label>
+        </div>
+        <ol class="record-list" id="recordList"></ol>
+        <p class="opt-note" id="dailyBestLine"></p>
+      </section>
+
+      <section class="meta-panel" data-panel="about" hidden>
+        <p data-i18n="aboutText">SnakeStim es un Snake moderno con escudo, combos, power-ups, laberintos, reto diario y estética LCD retro.</p>
+        <p><span data-i18n="developer">Desarrollador</span>: <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">estimprog</a></p>
+        <p><a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a></p>
+        <p><span data-i18n="version">Versión</span>: <strong>2.0</strong></p>
+        <p><a href="privacy.html" target="_blank" rel="noopener" data-i18n="privacyPolicy">Política de privacidad</a></p>
+        <p class="tiny" data-i18n="builtWith">HTML5 · CSS3 · Canvas · Web Audio. Sin frameworks.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <div class="achievement-toast" id="achievementToast" hidden>
+    <span class="toast-icon" id="toastIcon" aria-hidden="true">★</span>
+    <div class="toast-text">
+      <strong data-i18n="achievementUnlocked">¡Logro desbloqueado!</strong>
+      <span id="toastName"></span>
+    </div>
+  </div>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

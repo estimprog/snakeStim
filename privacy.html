@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Política de privacidad de SnakeStim: almacenamiento local, contador anónimo Abacus y anuncios opcionales con consentimiento.">
+  <meta name="theme-color" content="#dfe8c4">
+  <title>SnakeStim · Privacidad / Privacy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%239bbc0f'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle'%3E%F0%9F%90%8D%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('snakestim.theme') || 'auto';
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = pref === 'auto' ? (dark ? 'night' : 'day') : pref;
+      } catch (error) {
+        document.documentElement.dataset.theme = 'day';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="doc-page">
+  <main class="doc-shell">
+    <header class="doc-header">
+      <a class="doc-back" href="index.html">← SnakeStim</a>
+      <h1>Privacidad <span>/ Privacy</span></h1>
+      <p>estimprog · estimprog@gmail.com · 2026</p>
+    </header>
+
+    <article class="doc-card" lang="es">
+      <h2>Política de privacidad</h2>
+      <p class="doc-updated">Última actualización: 11 de diciembre de 2026.</p>
+
+      <h3>1. Responsable</h3>
+      <p>SnakeStim es un juego web desarrollado por <strong>estimprog</strong>. Contacto: <a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a>. Web del desarrollador: <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">estimprog.github.io/web-personal</a>.</p>
+
+      <h3>2. Datos guardados en tu dispositivo</h3>
+      <p>El juego usa <code>localStorage</code> para guardar tu progreso, récords, logros, ajustes, partida guardada y tu decisión de consentimiento. Esos datos permanecen en tu navegador y no se envían a ningún servidor nuestro. Puedes borrarlos desde <strong>Opciones → Datos</strong> o desde la configuración de tu navegador.</p>
+
+      <h3>3. Contador anónimo de visitas</h3>
+      <p>Al cargar la página se hace una petición al servicio Abacus (<code>abacus.jasoncameron.dev</code>) para incrementar un contador agregado de visitas. No usamos cookies para este contador ni recibimos datos personales de él. Como cualquier servicio en línea, Abacus puede procesar la dirección IP de la petición para aplicar límites de uso; consulta su documentación en <a href="https://jasoncameron.dev/abacus/" target="_blank" rel="noopener">jasoncameron.dev/abacus</a>. Si el servicio falla o hay un bloqueador, el juego muestra un guion y sigue funcionando.</p>
+
+      <h3>4. Anuncios</h3>
+      <p>El proyecto está preparado para mostrar anuncios de Google AdSense. Si se activan, Google y sus socios pueden usar cookies o identificadores para mostrar y medir anuncios. Antes de cargarlos se solicitará tu consentimiento (Aceptar / Rechazar); si rechazas, no se cargan anuncios. Puedes cambiar tu decisión en <strong>Opciones → Privacidad</strong>. Más información: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">políticas de publicidad de Google</a> y <a href="https://adssettings.google.com/" target="_blank" rel="noopener">configuración de anuncios</a>.</p>
+
+      <h3>5. Cookies y almacenamiento</h3>
+      <p>No usamos cookies propias. El almacenamiento local es necesario para el funcionamiento del juego. Las cookies publicitarias, si existieran, solo se usarían con tu consentimiento.</p>
+
+      <h3>6. Tus derechos</h3>
+      <p>Puedes borrar los datos locales desde las opciones del juego o el navegador, rechazar los anuncios y contactar con nosotros para cualquier consulta en <a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a>.</p>
+
+      <h3>7. Cambios</h3>
+      <p>Si esta política cambia, se actualizará esta página con la nueva fecha.</p>
+    </article>
+
+    <article class="doc-card" lang="en">
+      <h2>Privacy policy</h2>
+      <p class="doc-updated">Last updated: December 11, 2026.</p>
+
+      <h3>1. Controller</h3>
+      <p>SnakeStim is a web game developed by <strong>estimprog</strong>. Contact: <a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a>. Developer website: <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">estimprog.github.io/web-personal</a>.</p>
+
+      <h3>2. Data stored on your device</h3>
+      <p>The game uses <code>localStorage</code> for progress, records, achievements, settings, a saved run and your consent choice. This data stays in your browser and is not sent to any server of ours. You can delete it from <strong>Options → Data</strong> or your browser settings.</p>
+
+      <h3>3. Anonymous visit counter</h3>
+      <p>On load, a request is made to the Abacus service (<code>abacus.jasoncameron.dev</code>) to increment an aggregate visit counter. We use no cookies for this counter and receive no personal data from it. Like any online service, Abacus may process the request IP address to enforce rate limits; see <a href="https://jasoncameron.dev/abacus/" target="_blank" rel="noopener">jasoncameron.dev/abacus</a>. If the service fails or is blocked, the game shows a dash and keeps working.</p>
+
+      <h3>4. Advertising</h3>
+      <p>The project is ready for Google AdSense. If enabled, Google and its partners may use cookies or identifiers to serve and measure ads. Consent is requested first (Accept / Reject); if you reject, no ads are loaded. You can change your choice in <strong>Options → Privacy</strong>. More information: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google advertising policies</a> and <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Ads Settings</a>.</p>
+
+      <h3>5. Cookies and storage</h3>
+      <p>We set no first-party cookies. Local storage is required for the game to work. Advertising cookies, if any, would only be used with your consent.</p>
+
+      <h3>6. Your rights</h3>
+      <p>You can erase local data from the game options or your browser, reject ads, and contact us with any question at <a href="mailto:estimprog@gmail.com">estimprog@gmail.com</a>.</p>
+
+      <h3>7. Changes</h3>
+      <p>If this policy changes, this page will be updated with a new date.</p>
+    </article>
+
+    <footer class="doc-footer">
+      <span>© 2026 SnakeStim · estimprog</span>
+      <span>
+        <a href="index.html">Jugar / Play</a> ·
+        <a href="https://estimprog.github.io/web-personal" target="_blank" rel="noopener">Web</a> ·
+        <a href="mailto:estimprog@gmail.com">Email</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
